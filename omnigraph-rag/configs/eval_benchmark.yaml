@@ -1,0 +1,31 @@
+# ──────────────────────────────────────────────────────────────────────
+# OmniGraph-RAG evaluation benchmark (RAGAS-style QA set)
+# Consumed by src/omnigraph_rag/eval/ragas_evaluator.py and examples.
+# ──────────────────────────────────────────────────────────────────────
+benchmark:
+  name: omnigraph-fable-2026
+  description: >
+    Demo QA set over the bundled sample research report (华辰智驾 2026 年度
+    投资价值分析). Replace with your own corpus for production evaluation.
+  metrics:
+    - faithfulness
+    - answer_relevancy
+  thresholds:
+    faithfulness: 0.70
+    answer_relevancy: 0.70
+  samples:
+    - question: 华辰智驾2025年的营业收入是多少？
+      ground_truth: 2025年公司实现营业收入41.2亿元，同比增长67%。
+    - question: 华辰智驾的毛利率水平如何？
+      ground_truth: 2025年毛利率21.4%，较上年提升3.1个百分点。
+    - question: 华辰智驾在L4干线物流市场的份额是多少？
+      ground_truth: 在L4干线物流细分市场，公司份额达到35%，位居第一。
+    - question: 华辰智驾面临的主要风险有哪些？
+      ground_truth: 汽车行业价格战可能导致域控制器单价下降；大客户集中度偏高；L4法规落地节奏不确定。
+    - question: 华辰智驾的研发投入情况如何？
+      ground_truth: 研发投入9.3亿元，占营收22.6%，主要投向大模型端到端感知与车规功能安全认证。
+
+evaluation:
+  # auto: RAGAS if importable in-process, else deterministic heuristics.
+  backend: auto
+  report_path: data/eval_report.json

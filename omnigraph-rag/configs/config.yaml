@@ -1,0 +1,68 @@
+# ──────────────────────────────────────────────────────────────────────
+# OmniGraph-RAG core system configuration
+# Environment variables (e.g. OPENAI_API_KEY) are read at runtime; never
+# commit real secrets into this file.
+# ──────────────────────────────────────────────────────────────────────
+project:
+  name: omnigraph-rag
+  version: 0.1.0
+  debug: false
+
+# LLM backend (routed through LiteLLM → provider-agnostic).
+llm:
+  provider: openai
+  model: gpt-4o-mini
+  api_key_env: OPENAI_API_KEY
+  temperature: 0.0
+  max_tokens: 2000
+  timeout_seconds: 30
+  json_mode: true
+
+# Embedding backend used for dense retrieval.
+embedding:
+  provider: openai
+  model: text-embedding-3-small
+  dim: 1536
+  api_key_env: OPENAI_API_KEY
+
+# Knowledge-graph storage & extraction tuning.
+graph:
+  neo4j:
+    uri: bolt://localhost:7687
+    user: neo4j
+    password: omnigraph-dev
+    database: neo4j
+    max_pool_size: 50
+    max_query_depth: 3
+  extraction:
+    max_entities_per_chunk: 30
+    max_relations_per_chunk: 60
+    min_entity_confidence: 0.35
+    min_relation_confidence: 0.35
+
+# Hybrid retrieval & fusion.
+retrieval:
+  top_k: 8
+  candidate_multiplier: 4
+  rrf_k: 60
+  graph_hops: 2
+  vector:
+    collection: omnigraph_chunks
+    url: http://localhost:6333
+    prefer_grpc: false
+
+# Self-RAG reflection loop.
+reflection:
+  relevance_threshold: 0.75
+  max_iterations: 2
+
+# Document parsing.
+parser:
+  max_chunk_chars: 1200
+  min_chunk_chars: 120
+
+# HTTP / MCP serving.
+server:
+  host: 0.0.0.0
+  port: 8000
+  log_level: info
